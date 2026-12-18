@@ -1,0 +1,110 @@
+{
+  "categories": {
+    "expense": [
+      {
+        "label": "Café",
+        "icon": "coffee"
+      },
+      {
+        "label": "Súper",
+        "icon": "cart"
+      },
+      {
+        "label": "Comida",
+        "icon": "soup"
+      },
+      {
+        "label": "Transporte",
+        "icon": "bike"
+      },
+      {
+        "label": "Servicios",
+        "icon": "zap"
+      },
+      {
+        "label": "Salud",
+        "icon": "pill"
+      },
+      {
+        "label": "Gym",
+        "icon": "dumbbell"
+      },
+      {
+        "label": "Viajes",
+        "icon": "plane"
+      }
+    ],
+    "income": [
+      {
+        "label": "Nómina",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Freelance",
+        "icon": "file"
+      },
+      {
+        "label": "Rendimientos",
+        "icon": "trending"
+      },
+      {
+        "label": "Regalo",
+        "icon": "gift"
+      },
+      {
+        "label": "Ahorro",
+        "icon": "coins"
+      }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Principal",
+      "description": "Tu dinero del día a día",
+      "kind": "account",
+      "color": "#DFDDD8",
+      "artwork": "bauhaus_red",
+      "icon": "wallet"
+    },
+    {
+      "name": "Presupuesto mensual",
+      "description": "Ponle un límite a un gasto",
+      "kind": "budget",
+      "color": "#F4364C",
+      "artwork": "coral_blocks",
+      "icon": "receipt"
+    },
+    {
+      "name": "Meta de ahorro",
+      "description": "Junta para algo que quieres",
+      "kind": "goal",
+      "color": "#AE5BF5",
+      "artwork": "violet_waves",
+      "icon": "gem"
+    },
+    {
+      "name": "Fondo de emergencia",
+      "description": "De 3 a 6 meses de gastos",
+      "kind": "savings",
+      "color": "#A6DEC9",
+      "artwork": "emerald_split",
+      "icon": "shield"
+    },
+    {
+      "name": "Reserva de impuestos",
+      "description": "Aparta para tu declaración",
+      "kind": "reserve",
+      "color": "#8C8E94",
+      "artwork": "slate_split",
+      "icon": "landmark"
+    },
+    {
+      "name": "Inversión",
+      "description": "Retiro, CETES o fondos",
+      "kind": "investment",
+      "color": "#18181B",
+      "artwork": "obsidian",
+      "icon": "trending"
+    }
+  ]
+}

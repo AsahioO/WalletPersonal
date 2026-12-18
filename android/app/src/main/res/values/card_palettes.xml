@@ -1,0 +1,17 @@
+<resources>
+    <!-- Fondo y acento probados juntos: "#fondo #acento". -->
+    <string-array name="card_palettes" translatable="false">
+        <item>#DFDDD8 #EB4A24</item>
+        <item>#18181B #FDE047</item>
+        <item>#2563EB #F8FAFC</item>
+        <item>#F4364C #FFD6DB</item>
+        <item>#A6DEC9 #0F766E</item>
+        <item>#AE5BF5 #F5D0FE</item>
+        <item>#F2FF66 #18181B</item>
+        <item>#DCD8C8 #2563EB</item>
+        <item>#A3B0E5 #1E1B4B</item>
+        <item>#F356C8 #FDE047</item>
+        <item>#0F3D2E #86D686</item>
+        <item>#FB923C #431407</item>
+    </string-array>
+</resources>
