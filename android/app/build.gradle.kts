@@ -8,7 +8,7 @@ plugins {
 }
 
 val keystoreProps = Properties().apply {
-    rootProject.file("keystore.properties").inputStream().use { load(it) }
+    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -23,9 +23,10 @@ android {
         versionName = "1.0.0"
     }
 
-    signingConfigs {
-        create("release") {
-            storeFile = file(keystoreProps.getProperty("storeFile"))
+    // Sin keystore.properties el release queda sin firmar: firmarlo con otra clave impediría actualizar.
+    val releaseSigning = keystoreProps.getProperty("storeFile")?.let { path ->
+        signingConfigs.create("release") {
+            storeFile = file(path)
             storePassword = keystoreProps.getProperty("storePassword")
             keyAlias = keystoreProps.getProperty("keyAlias")
             keyPassword = keystoreProps.getProperty("keyPassword")
@@ -36,7 +37,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = releaseSigning
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
