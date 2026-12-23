@@ -20,6 +20,7 @@ data class Account(
     val balance: Long,
     val target: Long,
     @Embedded val style: CardStyle,
+    val bank: String? = null,
 ) {
     val name get() = "$title $titleLight".trim()
 
@@ -29,7 +30,7 @@ data class Account(
 @Entity(
     tableName = "movements",
     foreignKeys = [ForeignKey(Account::class, ["id"], ["accountId"], onDelete = ForeignKey.CASCADE)],
-    indices = [Index("accountId")],
+    indices = [Index("accountId"), Index("sourceKey", unique = true)],
 )
 data class Movement(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -38,6 +39,7 @@ data class Movement(
     val epochMillis: Long,
     val amount: Long,
     val icon: MovementIcon,
+    val sourceKey: String? = null,
 )
 
 data class MonthlyFlow(

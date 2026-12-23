@@ -41,11 +41,12 @@ import com.composables.icons.lucide.Shuffle
 import kotlinx.coroutines.launch
 
 @Composable
-fun CustomizeSheet(account: Account, onSave: (CardStyle) -> Unit, onDismiss: () -> Unit) = WalletSheet(onDismiss) { close ->
+fun CustomizeSheet(account: Account, onSave: (CardStyle, String?) -> Unit, onDismiss: () -> Unit) = WalletSheet(onDismiss) { close ->
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val palettes = cardPalettes()
     var draft by remember { mutableStateOf(account.style) }
+    var bank by remember { mutableStateOf(account.bank) }
     var tab by remember { mutableIntStateOf(if (account.style.imagePath != null) 2 else 0) }
     var photoError by remember { mutableStateOf(false) }
     val imported = remember { mutableStateListOf<String>() }
@@ -76,6 +77,7 @@ fun CustomizeSheet(account: Account, onSave: (CardStyle) -> Unit, onDismiss: () 
         1 -> PatternPicker(draft) { draft = it }
         else -> PhotoPanel(draft, photoError, { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }) { draft = it }
     }
+    BankLink(bank) { bank = it }
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Action(Lucide.Shuffle, stringResource(R.string.customize_surprise)) {
             val palette = palettes.random()
@@ -83,9 +85,9 @@ fun CustomizeSheet(account: Account, onSave: (CardStyle) -> Unit, onDismiss: () 
         }
         if (draft != account.style) Action(Lucide.RotateCcw, stringResource(R.string.customize_restore)) { draft = account.style }
     }
-    SaveButton(stringResource(R.string.customize_save), WalletColors.Ink, enabled = draft != account.style) {
+    SaveButton(stringResource(R.string.customize_save), WalletColors.Ink, enabled = draft != account.style || bank != account.bank) {
         kept = draft.imagePath
-        onSave(draft)
+        onSave(draft, bank)
         close()
     }
 }

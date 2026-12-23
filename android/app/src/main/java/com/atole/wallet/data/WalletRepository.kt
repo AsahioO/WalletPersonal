@@ -49,6 +49,19 @@ class WalletRepository(private val db: WalletDatabase, private val seed: SeedFil
             id
         }
 
+    /** Movimiento leído de una notificación; `key` evita registrarlo dos veces. */
+    suspend fun addAutoMovement(bank: String, key: String, merchant: String, amount: Long, at: Long): Boolean =
+        db.withTransaction {
+            val account = dao.accountForBank(bank) ?: return@withTransaction false
+            val movement = Movement(accountId = account.id, merchant = merchant, epochMillis = at, amount = amount, icon = iconFor(merchant, amount), sourceKey = key)
+            if (dao.insertMovementOnce(movement) == -1L) return@withTransaction false
+            dao.addToBalance(account.id, amount)
+            true
+        }
+
+    fun iconFor(merchant: String, amount: Long): MovementIcon = if (amount > 0) MovementIcon.LANDMARK
+        else seed.merchantIcons.entries.firstOrNull { (_, words) -> words.any { merchant.contains(it, ignoreCase = true) } }?.key ?: MovementIcon.CART
+
     suspend fun undoMovement(id: Long) = db.withTransaction {
         val movement = dao.movement(id) ?: return@withTransaction
         dao.deleteMovement(id)
@@ -69,9 +82,9 @@ class WalletRepository(private val db: WalletDatabase, private val seed: SeedFil
         deleteCardImage(account.style.imagePath)
     }
 
-    suspend fun updateStyle(id: String, style: CardStyle) = db.withTransaction {
+    suspend fun updateCard(id: String, style: CardStyle, bank: String?) = db.withTransaction {
         val account = dao.account(id) ?: return@withTransaction
-        dao.updateAccount(account.copy(style = style))
+        dao.updateAccount(account.copy(style = style, bank = bank))
         if (account.style.imagePath != style.imagePath) deleteCardImage(account.style.imagePath)
     }
 }

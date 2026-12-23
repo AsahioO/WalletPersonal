@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class SeedFile(val categories: Categories, val presets: List<Preset>)
+data class SeedFile(val categories: Categories, val presets: List<Preset>, val merchantIcons: Map<MovementIcon, List<String>> = emptyMap())
 
 @Serializable
 data class Category(val label: String, val icon: MovementIcon)

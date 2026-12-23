@@ -24,6 +24,8 @@ import com.atole.wallet.core.format.Money
 import com.atole.wallet.core.format.dateLabel
 import com.atole.wallet.data.MovementIcon
 import com.atole.wallet.data.db.Movement
+import com.composables.icons.lucide.CreditCard
+import com.composables.icons.lucide.Lucide
 
 @Composable
 fun MovementRow(movement: Movement, modifier: Modifier = Modifier) {
@@ -32,7 +34,10 @@ fun MovementRow(movement: Movement, modifier: Modifier = Modifier) {
         IconTile(movement.icon)
         Column(Modifier.weight(1f)) {
             Text(movement.merchant, style = WalletType.BodyBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(dateText(movement.epochMillis), style = WalletType.Caption, color = WalletColors.Muted)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (movement.sourceKey != null) Icon(Lucide.CreditCard, stringResource(R.string.cd_auto_movement), Modifier.size(11.dp), tint = WalletColors.Muted)
+                Text(dateText(movement.epochMillis), style = WalletType.Caption, color = WalletColors.Muted)
+            }
         }
         Text(
             Money.signed(movement.amount),

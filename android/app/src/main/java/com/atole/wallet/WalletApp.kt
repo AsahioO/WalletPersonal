@@ -9,7 +9,6 @@ import com.atole.wallet.data.seed.parseSeed
 class WalletApp : Application() {
     val repository by lazy {
         val db = Room.databaseBuilder(this, WalletDatabase::class.java, "wallet.db")
-            .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
         val seed = parseSeed(assets.open("seed.json").bufferedReader().use { it.readText() })
         WalletRepository(db, seed)

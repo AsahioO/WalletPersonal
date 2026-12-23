@@ -164,7 +164,7 @@ fun HomeScreen(vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory)) {
             onDismiss = { sheet = null },
         )
         Sheet.CUSTOMIZE -> accounts.getOrNull(carousel.expanded ?: carousel.active)?.let { account ->
-            CustomizeSheet(account, onSave = { vm.saveStyle(account.id, it) }, onDismiss = { sheet = null })
+            CustomizeSheet(account, onSave = { style, bank -> vm.saveCard(account.id, style, bank) }, onDismiss = { sheet = null })
         }
         null -> Unit
     }

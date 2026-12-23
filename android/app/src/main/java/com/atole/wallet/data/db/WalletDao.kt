@@ -2,6 +2,7 @@ package com.atole.wallet.data.db
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
@@ -22,6 +23,9 @@ interface WalletDao {
     @Query("SELECT * FROM accounts WHERE id = :id")
     suspend fun account(id: String): Account?
 
+    @Query("SELECT * FROM accounts WHERE bank = :bank ORDER BY position LIMIT 1")
+    suspend fun accountForBank(bank: String): Account?
+
     @Query("SELECT imagePath FROM accounts WHERE imagePath IS NOT NULL")
     suspend fun imagePaths(): List<String>
 
@@ -33,6 +37,9 @@ interface WalletDao {
 
     @Insert
     suspend fun insertMovement(movement: Movement): Long
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertMovementOnce(movement: Movement): Long
 
     @Update
     suspend fun updateAccount(account: Account)

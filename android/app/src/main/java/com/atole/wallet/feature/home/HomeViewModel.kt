@@ -70,7 +70,7 @@ class HomeViewModel(private val repository: WalletRepository) : ViewModel() {
 
     fun removeAccount(id: String) = viewModelScope.launch { repository.removeAccount(id) }
 
-    fun saveStyle(accountId: String, style: CardStyle) = viewModelScope.launch { repository.updateStyle(accountId, style) }
+    fun saveCard(accountId: String, style: CardStyle, bank: String?) = viewModelScope.launch { repository.updateCard(accountId, style, bank) }
 
     fun reset() = viewModelScope.launch { repository.reset() }
 

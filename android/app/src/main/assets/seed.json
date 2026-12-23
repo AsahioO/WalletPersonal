@@ -106,5 +106,85 @@
       "artwork": "obsidian",
       "icon": "trending"
     }
-  ]
+  ],
+  "merchantIcons": {
+    "coffee": [
+      "STARBUCKS",
+      "CAFE",
+      "CIELITO",
+      "OXXO CAFE"
+    ],
+    "soup": [
+      "RESTAUR",
+      "RAPPI",
+      "DIDI FOOD",
+      "UBER EATS",
+      "TACOS",
+      "PIZZA",
+      "BURGER",
+      "KFC",
+      "MCDONALD"
+    ],
+    "bike": [
+      "UBER",
+      "DIDI",
+      "CABIFY",
+      "GASOLIN",
+      "PEMEX",
+      "METRO",
+      "ESTACIONAMIENTO"
+    ],
+    "zap": [
+      "CFE",
+      "TELMEX",
+      "TOTALPLAY",
+      "IZZI",
+      "TELCEL",
+      "AT&T",
+      "MEGACABLE"
+    ],
+    "music": [
+      "SPOTIFY",
+      "NETFLIX",
+      "DISNEY",
+      "HBO",
+      "YOUTUBE",
+      "APPLE.COM",
+      "STEAM",
+      "NVIDIA",
+      "PLAYSTATION",
+      "XBOX"
+    ],
+    "pill": [
+      "FARMACIA",
+      "SIMILARES",
+      "GUADALAJARA",
+      "BENAVIDES",
+      "HOSPITAL"
+    ],
+    "dumbbell": [
+      "SMART FIT",
+      "SPORTS WORLD",
+      "GYM"
+    ],
+    "plane": [
+      "AEROMEXICO",
+      "VOLARIS",
+      "VIVA",
+      "AIRBNB",
+      "BOOKING",
+      "HOTEL"
+    ],
+    "cart": [
+      "OXXO",
+      "WALMART",
+      "SORIANA",
+      "CHEDRAUI",
+      "COSTCO",
+      "SAMS",
+      "BODEGA",
+      "AMAZON",
+      "MERCADO"
+    ]
+  }
 }

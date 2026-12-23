@@ -30,6 +30,12 @@
     <string name="customize_restore">Deshacer cambios</string>
     <string name="customize_save">Guardar diseño</string>
     <string name="customize_shapes_hint">Toca la figura generada para crear otra combinación única.</string>
+    <string name="bank_link">Registrar pagos de</string>
+    <string name="bank_none">Ninguno</string>
+    <string name="bank_hint">Los pagos y depósitos de %1$s se registran solos en esta cuenta.</string>
+    <string name="bank_permission">Permitir leer notificaciones</string>
+    <string name="auto_income">Depósito recibido</string>
+    <string name="cd_auto_movement">Registrado desde notificación del banco</string>
     <string name="customize_pick_photo">Elegir foto</string>
     <string name="customize_change_photo">Cambiar foto</string>
     <string name="customize_remove_photo">Quitar foto</string>
