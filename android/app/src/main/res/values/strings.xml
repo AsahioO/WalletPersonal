@@ -129,4 +129,18 @@
     <string name="onb_goals_body">Mira cómo avanza lo que ahorras.</string>
     <string name="onb_goals_cd">Anillo de progreso que se completa</string>
     <string name="onb_start">Empezar</string>
+
+    <string name="update_repo" translatable="false">AsahioO/WalletPersonal</string>
+    <string name="update_title">Nueva versión disponible</string>
+    <string name="update_subtitle">Versión %1$s · tienes la %2$s</string>
+    <string name="update_now">Actualizar</string>
+    <string name="update_downloading">Descargando… %1$d%%</string>
+    <string name="update_install">Instalar</string>
+    <string name="update_retry">Reintentar</string>
+    <string name="update_error">No se pudo descargar. Reintenta o usa el navegador.</string>
+    <string name="update_browser">Descargar desde el navegador</string>
+    <string name="update_later">Después</string>
+    <string name="whats_new_title">Novedades</string>
+    <string name="whats_new_subtitle">Ya tienes la versión %1$s</string>
+    <string name="whats_new_done">Entendido</string>
 </resources>

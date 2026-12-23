@@ -39,6 +39,7 @@ import com.atole.wallet.feature.entry.EntrySheet
 import com.atole.wallet.feature.home.carousel.VerticalCarousel
 import com.atole.wallet.feature.home.carousel.rememberCarouselState
 import com.atole.wallet.feature.summary.SummarySheet
+import com.atole.wallet.feature.update.UpdateSheet
 import kotlinx.coroutines.launch
 
 private enum class Sheet { ENTRY, SUMMARY, CUSTOMIZE }
@@ -166,6 +167,6 @@ fun HomeScreen(vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory)) {
         Sheet.CUSTOMIZE -> accounts.getOrNull(carousel.expanded ?: carousel.active)?.let { account ->
             CustomizeSheet(account, onSave = { style, bank -> vm.saveCard(account.id, style, bank) }, onDismiss = { sheet = null })
         }
-        null -> Unit
+        null -> UpdateSheet()
     }
 }
